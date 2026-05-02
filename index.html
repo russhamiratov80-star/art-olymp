@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кружок искусство — курс подготовки к олимпиадам</title>
+<style>
+@font-face {
+  font-family: 'VK Sans Display';
+  src: url('VKSansDisplay-Regular.ttf') format('truetype');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'VK Sans Display';
+  src: url('VKSansDisplay-Medium.ttf') format('truetype');
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'VK Sans Display';
+  src: url('VKSansDisplay-Medium.ttf') format('truetype');
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'VK Sans Display';
+  src: url('VKSansDisplay-Medium.ttf') format('truetype');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'VK Sans Display';
+  src: url('VKSansDisplay-Medium.ttf') format('truetype');
+  font-weight: 800; font-style: normal; font-display: swap;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --pink: #FF3EAB;
+  --pink-light: #FF80CC;
+  --pink-bg: #FFF0F8;
+  --black: #0D0D0D;
+  --gray: #666;
+  --gray-light: #F4F4F4;
+  --white: #FFFFFF;
+  --font: 'VK Sans Display', system-ui, sans-serif;
+  --radius: 20px;
+  --section-pad: 96px 48px;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); background: var(--white); color: var(--black); line-height: 1.5; overflow-x: hidden; }
+
+/* ── SCROLL ANIMATIONS ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .65s cubic-bezier(.16,1,.3,1), transform .65s cubic-bezier(.16,1,.3,1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: .1s; }
+.reveal-delay-2 { transition-delay: .2s; }
+.reveal-delay-3 { transition-delay: .3s; }
+.reveal-delay-4 { transition-delay: .4s; }
+.reveal-delay-5 { transition-delay: .5s; }
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(13,13,13,.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 48px;
+}
+.nav-logo { height: 36px; }
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-link { color: rgba(255,255,255,.6); text-decoration: none; font-size: 14px; font-weight: 600; transition: color .2s; }
+.nav-link:hover { color: white; }
+.nav-cta {
+  background: var(--pink); color: white;
+  font-family: var(--font); font-weight: 700; font-size: 14px;
+  border: none; border-radius: 100px; padding: 11px 24px;
+  cursor: pointer; text-decoration: none;
+  transition: background .2s, transform .15s, box-shadow .2s;
+  box-shadow: 0 0 0 0 rgba(255,62,171,0);
+}
+.nav-cta:hover { background: #e02898; transform: scale(1.04); box-shadow: 0 4px 24px rgba(255,62,171,.4); }
+
+/* ── HERO ── */
+.hero {
+  background: var(--black); color: white;
+  min-height: 100svh;
+  padding: 0 48px;
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+}
+
+/* Decorative background orbs */
+.hero::before {
+  content: '';
+  position: absolute; top: -200px; right: -100px;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,62,171,.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute; bottom: -150px; left: 20%;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,62,171,.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  max-width: 1344px; margin: 0 auto; width: 100%;
+  display: grid; grid-template-columns: 1fr 400px;
+  gap: 64px; align-items: center;
+  padding: 120px 0;
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,62,171,.15); border: 1px solid rgba(255,62,171,.3);
+  border-radius: 100px; padding: 6px 16px;
+  font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--pink-light); margin-bottom: 28px;
+}
+.hero-eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--pink); animation: pulse 2s ease infinite; }
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .5; transform: scale(1.3); }
+}
+
+.hero h1 {
+  font-size: clamp(44px, 5.5vw, 80px); font-weight: 800;
+  line-height: 1.02; letter-spacing: -.02em;
+  text-wrap: balance; margin-bottom: 24px;
+}
+.hero h1 em { font-style: normal; color: var(--pink); }
+
+.hero-sub {
+  font-size: 18px; color: rgba(255,255,255,.6);
+  max-width: 500px; margin-bottom: 44px; line-height: 1.65;
+  font-weight: 400;
+}
+
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-bottom: 36px; }
+
+.btn-pink {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--pink); color: white;
+  font-family: var(--font); font-weight: 800; font-size: 16px;
+  padding: 17px 32px; border-radius: 100px; text-decoration: none;
+  transition: background .2s, transform .15s, box-shadow .2s;
+  box-shadow: 0 4px 32px rgba(255,62,171,.35);
+  border: none; cursor: pointer;
+}
+.btn-pink:hover { background: #e02898; transform: translateY(-2px); box-shadow: 0 8px 40px rgba(255,62,171,.5); }
+
+.program-schedule-link { display:none; align-items:center; justify-content:center; gap:8px; margin: 0 0 32px; background: var(--black); color: white; font-weight:800; font-size:15px; padding: 16px 24px; border-radius: 14px; text-decoration: none; }
+.program-schedule-link:hover { background: var(--pink); }
+@media (max-width: 900px) { .program-schedule-link { display: inline-flex; } }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: rgba(255,255,255,.7); font-family: var(--font); font-weight: 600; font-size: 15px;
+  text-decoration: none; transition: color .2s;
+  background: none; border: none; cursor: pointer;
+}
+.btn-ghost:hover { color: white; }
+
+.hero-promo {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+  border-radius: 12px; padding: 12px 18px;
+  font-size: 14px; color: rgba(255,255,255,.6);
+  margin-bottom: 28px;
+}
+.hero-promo-code {
+  background: var(--pink); color: white; font-weight: 800; font-size: 12px;
+  padding: 3px 10px; border-radius: 6px; letter-spacing: .05em;
+}
+
+/* Countdown */
+.countdown-wrap { display: flex; flex-direction: column; gap: 10px; }
+.countdown-label { font-size: 12px; color: rgba(255,255,255,.4); font-weight: 500; letter-spacing: .04em; }
+.countdown-timer { display: flex; align-items: center; gap: 8px; }
+.cd-unit {
+  display: flex; flex-direction: column; align-items: center;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1);
+  border-radius: 12px; padding: 10px 14px; min-width: 60px;
+}
+.cd-num { font-size: 26px; font-weight: 800; color: var(--pink); line-height: 1; font-variant-numeric: tabular-nums; }
+.cd-sub { font-size: 10px; color: rgba(255,255,255,.4); font-weight: 500; margin-top: 4px; letter-spacing: .04em; }
+.cd-sep { font-size: 22px; font-weight: 800; color: rgba(255,255,255,.2); margin-bottom: 12px; }
+
+/* Hero card */
+.hero-card {
+  background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1);
+  border-radius: 24px; padding: 32px;
+  backdrop-filter: blur(20px);
+}
+.hero-card-label {
+  font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: rgba(255,255,255,.4); margin-bottom: 20px;
+}
+.months-list { display: flex; flex-direction: column; gap: 8px; }
+.month-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 14px; border-radius: 14px;
+  background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07);
+  transition: background .2s, border-color .2s;
+}
+.month-item:hover { background: rgba(255,62,171,.1); border-color: rgba(255,62,171,.3); }
+.month-dot {
+  width: 34px; height: 34px; border-radius: 50%; background: var(--pink);
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 10px; color: white;
+}
+.month-name { font-weight: 700; font-size: 13px; color: white; margin-bottom: 2px; }
+.month-desc { font-size: 11px; color: rgba(255,255,255,.45); line-height: 1.4; }
+.hero-card-link {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-top: 16px; background: rgba(255,255,255,.08); color: rgba(255,255,255,.8);
+  font-family: var(--font); font-weight: 700; font-size: 13px;
+  padding: 12px 18px; border-radius: 100px; text-decoration: none;
+  transition: background .2s;
+}
+.hero-card-link:hover { background: rgba(255,62,171,.2); color: white; }
+
+/* ── STATS TICKER ── */
+.stats-bar {
+  background: var(--pink); overflow: hidden;
+  padding: 20px 0;
+  
+  border-bottom: 2px solid var(--black);
+}
+.stats-ticker {
+  display: flex; gap: 0; white-space: nowrap;
+  animation: ticker 20s linear infinite;
+}
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.stats-ticker-item {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 0 40px; font-size: 15px; font-weight: 700; color: white;
+}
+.stats-ticker-item strong { font-size: 28px; font-weight: 800; }
+.stats-ticker-sep { color: rgba(255,255,255,.4); font-size: 24px; }
+
+/* ── SECTION WRAPPER ── */
+.section { padding: var(--section-pad); }
+.section-inner { max-width: 1248px; margin: 0 auto; }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--pink); margin-bottom: 16px;
+}
+.eyebrow::before { content: ''; width: 20px; height: 2px; background: var(--pink); border-radius: 2px; }
+
+h2.section-title {
+  font-size: clamp(36px, 4vw, 60px); font-weight: 800;
+  line-height: 1.08; letter-spacing: -.02em;
+  text-wrap: balance; margin-bottom: 20px;
+}
+.section-sub {
+  font-size: 18px; color: var(--gray); max-width: 560px;
+  margin-bottom: 60px; line-height: 1.65; font-weight: 400;
+}
+
+/* ── GUARANTEE ── */
+.guarantee-card {
+  display: flex; align-items: center; gap: 28px;
+  background: var(--pink); color: var(--white);
+  border-radius: 28px; padding: 36px 44px;
+  max-width: 980px; margin: 0 auto;
+}
+.guarantee-icon { flex-shrink: 0; opacity: .95; }
+.guarantee-title { font-size: 24px; font-weight: 800; line-height: 1.2; margin-bottom: 6px; letter-spacing: -.01em; }
+.guarantee-sub { font-size: 15px; line-height: 1.55; opacity: .9; }
+@media (max-width: 700px) {
+  .guarantee-card { flex-direction: column; text-align: center; padding: 32px 24px; gap: 16px; }
+}
+
+/* ── WHY ── */
+.why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+.why-card {
+  background: var(--white); border: 1.5px solid var(--gray-light);
+  border-radius: 24px; padding: 36px 32px;
+  transition: border-color .3s, transform .3s;
+}
+.why-card:hover { border-color: var(--pink); transform: translateY(-4px); }
+.why-num { font-size: 14px; font-weight: 800; color: var(--pink); letter-spacing: .1em; margin-bottom: 24px; }
+.why-title { font-size: 22px; font-weight: 800; line-height: 1.2; margin-bottom: 12px; letter-spacing: -.01em; }
+.why-text { font-size: 15px; line-height: 1.6; color: var(--gray); }
+@media (max-width: 900px) { .why-grid { grid-template-columns: 1fr; } }
+
+/* ── RESULTS ── */
+#results { background: var(--black); color: white; border-top: none; }
+#results .eyebrow { color: var(--pink-light); }
+#results .section-title { color: white; }
+#results .section-sub { color: rgba(255,255,255,.5); }
+
+.results-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 24px; overflow: hidden;
+}
+.res-left { padding: 48px; border-right: 1px solid rgba(255,255,255,.1); display: flex; flex-direction: column; gap: 28px; }
+.res-num-row { display: flex; align-items: center; gap: 20px; }
+.res-big-num {
+  min-width: 88px; height: 88px; border-radius: 18px;
+  background: var(--pink); display: flex; align-items: center; justify-content: center;
+  font-size: 36px; font-weight: 800; color: white; flex-shrink: 0;
+}
+.res-label { font-size: 16px; color: rgba(255,255,255,.7); line-height: 1.5; }
+.res-label strong { color: white; }
+.res-right { padding: 48px; display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+.res-title { font-size: 18px; font-weight: 700; color: white; margin-bottom: 8px; }
+.res-uni {
+  display: flex; gap: 14px;
+  background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+  border-radius: 14px; padding: 16px 20px; align-items: flex-start;
+}
+.res-uni-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pink); flex-shrink: 0; margin-top: 6px; }
+.res-uni-text { font-size: 14px; color: rgba(255,255,255,.65); line-height: 1.5; }
+
+/* ── TEACHER ── */
+#teacher { background: var(--pink-bg);  padding: var(--section-pad); }
+.teacher-grid { display: grid; grid-template-columns: 380px 1fr; gap: 72px; align-items: start; }
+.teacher-photo-wrap { position: relative; }
+.teacher-photo {
+  width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: top;
+  border-radius: var(--radius); display: block;
+  box-shadow: 20px 20px 0 0 var(--pink);
+}
+.sofia-circle-btn {
+  position: absolute; top: -28px; right: -28px;
+  width: 132px; height: 132px; border-radius: 50%;
+  border: 4px solid var(--white);
+  background: linear-gradient(140deg, #1a1a1a 0%, #2a1428 100%);
+  padding: 0; cursor: pointer; overflow: hidden;
+  box-shadow: 0 12px 36px rgba(255,62,171,.45), 0 4px 12px rgba(0,0,0,.2);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .25s ease, width .35s ease, height .35s ease, top .35s ease, right .35s ease;
+  animation: sofiaPulse 2.4s ease-in-out infinite;
+}
+.sofia-circle-btn:hover { transform: scale(1.06); }
+.sofia-circle-btn.playing {
+  width: 280px; height: 280px;
+  top: -40px; right: -40px;
+  animation: none;
+  transform: none;
+}
+.sofia-circle-btn.playing:hover { transform: none; }
+.sofia-circle-iframe {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  border: 0; opacity: 0; pointer-events: none;
+  transition: opacity .25s ease;
+  background: #000;
+}
+.sofia-circle-btn.playing .sofia-circle-iframe { opacity: 1; pointer-events: auto; }
+.sofia-circle-btn.playing .sofia-circle-poster,
+.sofia-circle-btn.playing .sofia-circle-play,
+.sofia-circle-btn.playing .sofia-circle-label { opacity: 0; pointer-events: none; }
+.sofia-circle-poster, .sofia-circle-play, .sofia-circle-label { transition: opacity .2s ease; }
+.sofia-circle-video, .sofia-circle-poster { width: 100%; height: 100%; object-fit: cover; }
+.sofia-circle-rec {
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 8px 3px 6px; border-radius: 999px;
+  background: rgba(0,0,0,.6); backdrop-filter: blur(4px);
+  color: white; font-size: 9px; font-weight: 700; letter-spacing: 1px;
+  z-index: 2; pointer-events: none;
+}
+.sofia-circle-rec i {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #ff3eab; display: inline-block;
+  animation: sofiaRecPulse 1.4s ease-in-out infinite;
+}
+@keyframes sofiaRecPulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+.sofia-circle-btn.playing .sofia-circle-rec { opacity: 0; }
+.sofia-circle-close {
+  position: absolute; top: 8px; right: 8px;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(0,0,0,.7); color: white;
+  border: 1.5px solid rgba(255,255,255,.4);
+  font-size: 14px; font-weight: 700; cursor: pointer;
+  display: none; align-items: center; justify-content: center;
+  z-index: 3; padding: 0;
+}
+.sofia-circle-btn.playing .sofia-circle-close { display: flex; }
+.sofia-circle-play svg { filter: drop-shadow(0 2px 6px rgba(0,0,0,.6)); }
+.sofia-circle-play {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 28px; text-shadow: 0 2px 8px rgba(0,0,0,.5);
+  background: rgba(0,0,0,.25); transition: opacity .2s;
+}
+.sofia-circle-label {
+  position: absolute; bottom: -28px; left: 50%; transform: translateX(-50%);
+  background: var(--pink); color: white; font-size: 11px; font-weight: 800;
+  padding: 5px 12px; border-radius: 100px; white-space: nowrap;
+  text-transform: uppercase; letter-spacing: .04em;
+}
+@keyframes sofiaPulse {
+  0%,100% { box-shadow: 0 12px 36px rgba(255,62,171,.35), 0 0 0 0 rgba(255,62,171,.5); }
+  50% { box-shadow: 0 12px 36px rgba(255,62,171,.5), 0 0 0 14px rgba(255,62,171,0); }
+}
+
+/* Sofia video modal */
+.sofia-modal {
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(0,0,0,.85); backdrop-filter: blur(8px);
+  display: none; align-items: center; justify-content: center;
+  padding: 24px; opacity: 0; transition: opacity .25s ease;
+}
+.sofia-modal.open { display: flex; opacity: 1; }
+.sofia-modal-inner {
+  position: relative;
+  width: min(480px, 92vw);
+  padding-top: min(480px, 92vw);
+  border-radius: 24px; overflow: hidden;
+  background: black;
+  box-shadow: 0 20px 60px rgba(0,0,0,.5);
+}
+.sofia-modal-video { width: 100%; height: 100%; object-fit: cover; }
+.sofia-modal-close {
+  position: absolute; top: 16px; right: 16px;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: white; color: var(--black);
+  border: none; font-size: 22px; font-weight: 700; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 2;
+}
+.teacher-badge {
+  position: absolute; bottom: -20px; left: 20px;
+  background: var(--pink); color: white; font-size: 13px; font-weight: 800;
+  padding: 10px 20px; border-radius: 100px;
+  box-shadow: 0 4px 16px rgba(255,62,171,.4);
+}
+.teacher-name { font-size: clamp(36px, 4vw, 52px); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; margin-bottom: 8px; }
+.teacher-role { font-size: 15px; color: var(--gray); margin-bottom: 40px; font-weight: 500; }
+.creds { display: flex; flex-direction: column; gap: 14px; margin-bottom: 36px; }
+.cred {
+  display: flex; align-items: flex-start; gap: 16px;
+  padding: 16px 20px; background: white; border-radius: 16px;
+  border: 1px solid rgba(0,0,0,.07);
+  transition: box-shadow .2s;
+}
+.cred:hover { box-shadow: 0 4px 20px rgba(0,0,0,.08); }
+.cred-icon { width: 42px; height: 42px; border-radius: 12px; background: var(--pink-bg); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.cred-text { font-size: 15px; font-weight: 500; line-height: 1.5; padding-top: 8px; }
+.teacher-quote {
+  background: white; border-left: 4px solid var(--pink); border-radius: 0 16px 16px 0;
+  padding: 20px 24px; font-size: 16px; font-style: italic; line-height: 1.7;
+}
+
+/* ── PROGRAM ── */
+#program { padding: var(--section-pad); background: linear-gradient(180deg, #fff 0%, var(--pink-bg) 100%); }
+.program-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+}
+.prog-card {
+  padding: 36px 32px; border-radius: 28px; background: white;
+  box-shadow: 0 4px 24px rgba(13,13,13,.06), 0 1px 3px rgba(13,13,13,.04);
+  transition: transform .25s ease, box-shadow .25s ease;
+  position: relative; overflow: hidden;
+}
+.prog-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(255,62,171,.18), 0 4px 12px rgba(13,13,13,.06); }
+.prog-card:nth-child(1), .prog-card:nth-child(6) { background: var(--black); color: white; }
+.prog-card:nth-child(4) { background: var(--pink); color: white; }
+.prog-month {
+  display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+  padding: 6px 14px; border-radius: 100px; margin-bottom: 18px;
+  background: var(--pink-bg); color: var(--pink);
+}
+.prog-card:nth-child(1) .prog-month, .prog-card:nth-child(6) .prog-month { background: rgba(255,62,171,.18); color: var(--pink-light); }
+.prog-card:nth-child(4) .prog-month { background: rgba(255,255,255,.22); color: white; }
+.prog-title { font-size: 22px; font-weight: 800; margin-bottom: 20px; line-height: 1.15; letter-spacing: -.01em; }
+.prog-topics { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.prog-topics li { font-size: 14px; line-height: 1.55; display: flex; align-items: flex-start; gap: 10px; opacity: .85; }
+.prog-topics li::before { content: ''; flex-shrink: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--pink); margin-top: 9px; display: block; }
+.prog-card:nth-child(1) .prog-topics li::before, .prog-card:nth-child(6) .prog-topics li::before { background: var(--pink-light); }
+.prog-card:nth-child(4) .prog-topics li::before { background: white; }
+
+/* ── OLYMPIADS ── */
+#olympiads { padding: var(--section-pad); background: white; }
+.olympiads-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.olympiad-card {
+  border-radius: 28px; padding: 36px 32px;
+  background: var(--gray-light);
+  transition: transform .25s ease, box-shadow .25s ease;
+  position: relative; overflow: hidden;
+}
+.olympiad-card:first-child { background: var(--black); color: white; }
+.olympiad-card:hover { transform: translateY(-6px); box-shadow: 0 18px 48px rgba(255,62,171,.16); }
+.olympiad-card::before {
+  content: ''; position: absolute; top: -40px; right: -40px;
+  width: 140px; height: 140px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,62,171,.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.olympiad-card:first-child::before { background: radial-gradient(circle, rgba(255,62,171,.25) 0%, transparent 70%); }
+.olympiad-card.with-logo {
+  background: linear-gradient(135deg, #1a4ba8 0%, #0d2d6e 100%);
+  color: white;
+}
+.olympiad-card.with-logo::before { display: none; }
+.olympiad-card.with-logo::after {
+  content: ''; position: absolute; top: 50%; right: -90px; transform: translateY(-50%);
+  width: 320px; height: 320px;
+  background-image: url('vsosh_logo.png');
+  background-size: contain; background-repeat: no-repeat; background-position: center;
+  opacity: 0.18;
+  pointer-events: none; z-index: 0;
+}
+.olympiad-card.with-logo > * { position: relative; z-index: 1; }
+.olympiad-card.with-logo .olympiad-num { color: rgba(255,255,255,.4); font-size: 14px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 16px; }
+.olympiad-card.with-logo .olympiad-name { color: white; font-size: 28px; }
+.olympiad-card.with-logo .olympiad-full { color: rgba(255,255,255,.6); }
+.olympiad-card.with-logo .olympiad-desc { color: rgba(255,255,255,.8); }
+.olympiad-card.with-logo .olympiad-bonus { background: rgba(255,255,255,.15); color: white; backdrop-filter: blur(8px); }
+
+.olympiad-card.with-mosh {
+  background: linear-gradient(135deg, #f5f7fb 0%, #dde4f2 100%);
+  position: relative;
+}
+.olympiad-card.with-mosh::before { display: none; }
+.olympiad-card.with-mosh::after {
+  content: ''; position: absolute; top: 50%; right: -60px; transform: translateY(-50%);
+  width: 280px; height: 280px;
+  background-image: url('mosh_logo.png');
+  background-size: contain; background-repeat: no-repeat; background-position: center;
+  opacity: 0.18;
+  pointer-events: none; z-index: 0;
+}
+.olympiad-card.with-mosh > * { position: relative; z-index: 1; }
+.olympiad-card.with-mosh .olympiad-num { color: #4a5b8c; font-size: 14px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 16px; }
+.olympiad-num { font-size: 52px; font-weight: 800; color: var(--pink); line-height: 1; margin-bottom: 10px; }
+.olympiad-card:first-child .olympiad-num { color: var(--pink-light); }
+.olympiad-name { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+.olympiad-full { font-size: 12px; color: var(--gray); margin-bottom: 14px; }
+.olympiad-card:first-child .olympiad-full { color: rgba(255,255,255,.5); }
+.olympiad-desc { font-size: 14px; line-height: 1.65; color: var(--gray); margin-bottom: 16px; }
+.olympiad-card:first-child .olympiad-desc { color: rgba(255,255,255,.65); }
+.olympiad-bonus {
+  font-size: 13px; font-weight: 700; color: var(--pink);
+  padding: 10px 14px; background: var(--pink-bg); border-radius: 10px;
+}
+.olympiad-card:first-child .olympiad-bonus { background: rgba(255,62,171,.12); }
+
+/* ── INCLUDES ── */
+#includes { padding: var(--section-pad); background: var(--pink-bg); }
+.includes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.inc-card {
+  border-radius: 28px; padding: 36px;
+  display: flex; gap: 24px; align-items: flex-start;
+  background: white;
+  transition: transform .25s ease, box-shadow .25s ease;
+  box-shadow: 0 4px 20px rgba(13,13,13,.04);
+}
+.inc-card:hover { transform: translateY(-6px); box-shadow: 0 18px 48px rgba(255,62,171,.18); }
+.inc-icon {
+  width: 60px; height: 60px; border-radius: 18px; background: var(--pink);
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 26px;
+  box-shadow: 0 6px 20px rgba(255,62,171,.4);
+}
+.inc-num { font-size: 32px; font-weight: 800; color: var(--pink); margin-bottom: 4px; }
+.inc-title { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
+.inc-desc { font-size: 14px; color: var(--gray); line-height: 1.6; }
+
+/* ── HOW WE LEARN ── */
+#howwelearn { padding: var(--section-pad); background: white; }
+.howlearn-steps {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px;
+  margin-bottom: 64px;
+}
+.howlearn-step {
+  padding: 32px 24px; border-radius: 24px;
+  background: var(--gray-light);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.howlearn-step:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(255,62,171,.15); }
+.howlearn-step:nth-child(1) { background: var(--black); color: white; }
+.howlearn-step:nth-child(3) { background: var(--pink); color: white; box-shadow: 0 8px 28px rgba(255,62,171,.3); }
+.step-num { font-size: 40px; font-weight: 800; color: var(--pink); line-height: 1; margin-bottom: 14px; }
+.howlearn-step:nth-child(1) .step-num { color: var(--pink); }
+.howlearn-step:nth-child(3) .step-num { color: rgba(255,255,255,.35); }
+.step-title { font-size: 15px; font-weight: 800; margin-bottom: 8px; }
+.step-desc { font-size: 13px; line-height: 1.55; opacity: .7; }
+
+.howlearn-sample { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.sample-video { border-radius: 24px; overflow: hidden; box-shadow: 0 16px 48px rgba(13,13,13,.15); position: relative; padding-top: 62.5%; }
+.sample-video iframe { position: absolute; top:0; left:0; width:100%; height:100%; }
+
+/* ── COMMUNITY ── */
+#community {  padding: var(--section-pad); }
+.community-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.comm-card { position: relative; border-radius: 24px; overflow: hidden; box-shadow: 0 8px 24px rgba(13,13,13,.08); }
+.comm-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+.comm-card:hover img { transform: scale(1.04); }
+.comm-tall img { aspect-ratio: 3/4; }
+.comm-stack { display: flex; flex-direction: column; gap: 16px; }
+.comm-stack .comm-card img { aspect-ratio: 4/3; }
+.comm-cap {
+  position: absolute; bottom: 12px; left: 12px;
+  background: rgba(0,0,0,.7); color: white; font-size: 12px; font-weight: 700;
+  padding: 6px 14px; border-radius: 100px; backdrop-filter: blur(8px);
+}
+
+/* ── ADMISSIONS ── */
+#admissions {  background: var(--black); padding: var(--section-pad); }
+#admissions .section-title { color: white; }
+#admissions .section-sub { color: rgba(255,255,255,.5); }
+.admissions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 40px; }
+.admission-card { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); border-radius: 20px; overflow: hidden; transition: border-color .2s, transform .2s; }
+.admission-card:hover { border-color: var(--pink); transform: translateY(-4px); }
+.admission-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+.admission-body { padding: 22px; }
+.admission-badge { display: inline-block; background: var(--pink); color: white; font-size: 10px; font-weight: 800; padding: 3px 10px; border-radius: 100px; margin-bottom: 10px; letter-spacing: .06em; }
+.admission-name { font-size: 17px; font-weight: 800; color: white; margin-bottom: 6px; }
+.admission-uni { font-size: 13px; color: rgba(255,255,255,.6); line-height: 1.55; margin-bottom: 10px; }
+.admission-tag { font-size: 12px; font-weight: 600; color: var(--pink); }
+.admissions-cta { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 24px 32px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.admissions-cta-text { font-size: 16px; color: rgba(255,255,255,.7); line-height: 1.6; }
+.admissions-cta-text strong { color: white; }
+
+/* ── SUCCESS STORIES ── */
+#success {  padding: var(--section-pad); }
+.story-cards { display: flex; flex-direction: column; gap: 14px; margin-bottom: 52px; }
+.story-card {
+  border-radius: var(--radius); padding: 28px 36px;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  flex-wrap: wrap;
+}
+.story-card.dark { background: var(--black); }
+.story-card.light { background: var(--gray-light); box-shadow: 0 4px 20px rgba(13,13,13,.05); }
+.story-badge {
+  display: inline-block; font-size: 11px; font-weight: 800; padding: 4px 14px;
+  border-radius: 100px; letter-spacing: .06em; margin-bottom: 10px;
+}
+.story-card.dark .story-badge { background: var(--pink); color: white; }
+.story-card.light .story-badge { background: var(--black); color: white; }
+.story-name { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+.story-card.dark .story-name { color: white; }
+.story-desc { font-size: 14px; line-height: 1.6; max-width: 480px; }
+.story-card.dark .story-desc { color: rgba(255,255,255,.6); }
+.story-card.light .story-desc { color: var(--gray); }
+.story-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font); font-weight: 800; font-size: 13px;
+  text-decoration: none; padding: 11px 20px; border-radius: 100px;
+  white-space: nowrap; flex-shrink: 0; transition: background .2s;
+}
+.story-card.dark .story-link { color: var(--pink); border: 2px solid var(--pink); }
+.story-card.dark .story-link:hover { background: rgba(255,62,171,.1); }
+.story-card.light .story-link { color: white; background: var(--black); border: 2px solid var(--black); }
+.story-card.light .story-link:hover { background: #2a2a2a; }
+
+/* Masha block */
+.masha-block { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.masha-quote {
+  border-left: 4px solid var(--pink); padding: 20px 24px;
+  background: var(--pink-bg); border-radius: 0 16px 16px 0;
+  font-size: 16px; font-style: italic; color: var(--black); line-height: 1.6; margin-bottom: 20px;
+}
+.masha-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+.masha-stat { background: var(--gray-light); border-radius: 20px; padding: 24px 20px; text-align: center; }
+.masha-stat-num { font-size: 32px; font-weight: 800; color: var(--pink); }
+.masha-stat-label { font-size: 12px; color: var(--gray); margin-top: 4px; }
+.timeline { display: flex; flex-direction: column; gap: 0; }
+.tl-item { display: flex; gap: 20px; padding-bottom: 28px; position: relative; }
+.tl-item::before { content: ''; position: absolute; left: 15px; top: 32px; bottom: 0; width: 2px; background: var(--gray-light); }
+.tl-item:last-child::before { display: none; }
+.tl-dot { width: 32px; height: 32px; border-radius: 50%; background: var(--pink); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: white; z-index: 1; }
+.tl-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--gray); margin-bottom: 4px; }
+.tl-text { font-size: 14px; line-height: 1.6; }
+.tl-result { font-size: 18px; font-weight: 800; color: var(--pink); }
+.masha-read-link {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 20px;
+  font-family: var(--font); font-weight: 800; font-size: 14px; color: white;
+  text-decoration: none; padding: 14px 24px; border-radius: 100px;
+  background: var(--pink); transition: background .2s, transform .15s;
+  box-shadow: 0 4px 16px rgba(255,62,171,.3);
+}
+.masha-read-link:hover { background: #e02898; transform: translateY(-2px); }
+.masha-read-link:hover { background: #ffd6ef; }
+
+/* ── REVIEWS ── */
+#reviews {  background: var(--gray-light); padding: 80px 0; }
+.reviews-header { max-width: 1248px; margin: 0 auto; padding: 0 48px; margin-bottom: 40px; }
+.carousel-outer { overflow: hidden; cursor: grab; user-select: none; }
+.carousel-outer:active { cursor: grabbing; }
+.carousel-track { display: flex; gap: 18px; padding: 8px 48px 24px; width: max-content; }
+.rcard {
+  background: white; border-radius: 20px; padding: 28px; width: 320px; flex-shrink: 0;
+  border: 2px solid transparent; transition: border-color .2s, transform .2s;
+  display: flex; flex-direction: column;
+}
+.rcard:hover { border-color: var(--pink); transform: translateY(-4px); }
+.rcard-stars { color: var(--pink); font-size: 15px; margin-bottom: 12px; letter-spacing: 2px; }
+.rcard-text { font-size: 14px; line-height: 1.65; color: var(--black); flex: 1; margin-bottom: 18px; }
+.rcard-author { display: flex; align-items: center; gap: 12px; }
+.rcard-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--pink); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: white; flex-shrink: 0; }
+.rcard-name { font-weight: 700; font-size: 13px; }
+.rcard-meta { font-size: 12px; color: var(--gray); }
+.reviews-footer { max-width: 1248px; margin: 0 auto; padding: 0 48px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.carousel-arrows { display: flex; gap: 10px; }
+.carousel-arr {
+  width: 52px; height: 52px; border-radius: 50%; border: none;
+  background: white; font-size: 20px; cursor: pointer; display: flex; align-items: center;
+  justify-content: center; transition: background .2s, color .2s, transform .15s;
+  box-shadow: 0 4px 16px rgba(13,13,13,.1);
+}
+.carousel-arr:active { transform: scale(.95); }
+.carousel-arr:hover { background: var(--pink); color: white; border-color: var(--pink); }
+
+/* ── PRICING ── */
+#pricing {  padding: var(--section-pad); }
+.ptoggle-wrap {
+  display: inline-flex; background: var(--gray-light);
+  border-radius: 100px; padding: 5px; margin-bottom: 16px; gap: 4px;
+  box-shadow: inset 0 2px 4px rgba(13,13,13,.06);
+}
+.ptoggle {
+  font-family: var(--font); font-size: 15px; font-weight: 700;
+  padding: 12px 22px; border-radius: 100px; border: none;
+  cursor: pointer; background: transparent; color: var(--gray);
+  transition: background .2s, color .2s;
+  display: flex; align-items: center; gap: 8px; white-space: nowrap;
+}
+.ptoggle--active { background: var(--black); color: white; }
+.ptoggle--full.ptoggle--active { background: var(--pink); }
+.ptoggle-saving { font-size: 11px; font-weight: 800; background: rgba(255,255,255,.25); color: white; padding: 3px 8px; border-radius: 100px; opacity: 0; transition: opacity .2s; }
+.ptoggle--full.ptoggle--active .ptoggle-saving { opacity: 1; }
+.ptoggle-hint {
+  background: var(--pink-bg); border: 2px solid var(--pink); border-radius: 14px;
+  padding: 14px 20px; font-size: 15px; color: var(--black); margin-bottom: 36px;
+  animation: fadeSlideIn .3s ease;
+}
+@keyframes fadeSlideIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding-top: 24px; align-items: start; }
+.price-card { border-radius: 28px; padding: 40px; background: var(--gray-light); box-shadow: 0 4px 20px rgba(13,13,13,.05); transition: transform .25s ease, box-shadow .25s ease; }
+.price-card:hover { transform: translateY(-4px); box-shadow: 0 18px 48px rgba(13,13,13,.1); }
+.price-card.pro { background: var(--pink); color: white; position: relative; }
+.price-card.premium { background: var(--black); color: white; box-shadow: 0 12px 36px rgba(13,13,13,.18); }
+.price-badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 5px 14px; border-radius: 100px; margin-bottom: 20px; }
+.price-card.standard .price-badge { background: var(--black); color: white; }
+.price-card.pro .price-badge { background: rgba(255,255,255,.25); color: white; }
+.price-card.premium .price-badge { background: var(--pink); color: white; }
+.price-name { font-size: 26px; font-weight: 800; margin-bottom: 16px; }
+.price-card.standard .price-name { color: var(--black); }
+.price-divider { border: none; border-top: 1px solid rgba(0,0,0,.1); margin: 20px 0; }
+.price-card.pro .price-divider { border-color: rgba(255,255,255,.2); }
+.price-card.premium .price-divider { border-color: rgba(255,255,255,.12); }
+.price-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+.price-features li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.5; }
+.price-card.standard .price-features li { color: var(--gray); }
+.price-card.pro .price-features li { color: rgba(255,255,255,.9); }
+.price-card.premium .price-features li { color: rgba(255,255,255,.7); }
+.feat-check { width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; margin-top: 1px; }
+.price-card.standard .feat-check.yes { background: var(--pink); color: white; }
+.price-card.standard .feat-check { background: rgba(0,0,0,.08); color: #999; }
+.price-card.pro .feat-check { background: rgba(255,255,255,.25); color: white; }
+.price-card.premium .feat-check.yes { background: var(--pink); color: white; }
+.price-card.premium .feat-check { background: rgba(255,255,255,.1); color: #666; }
+.pc-price-block { margin: 20px 0 0; }
+.pc-main-num { font-size: 38px; font-weight: 800; line-height: 1; margin-bottom: 6px; }
+.pc-unit { font-size: 18px; font-weight: 600; }
+.pc-calc { font-size: 13px; color: var(--gray); margin-top: 4px; margin-bottom: 20px; }
+.price-card.pro .pc-calc { color: rgba(255,255,255,.6); }
+.price-card.premium .pc-calc { color: rgba(255,255,255,.4); }
+.pc-badge-save { display: inline-block; background: #00C853; color: white; font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 100px; margin-bottom: 10px; }
+.pc-economy { font-size: 13px; font-weight: 700; color: var(--pink); margin-top: 4px; margin-bottom: 20px; }
+.price-card.pro .pc-economy { color: rgba(255,255,255,.9); }
+.price-card.premium .pc-economy { color: var(--pink-light); }
+.pc-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.pc-btn-m { display: block; text-align: center; font-family: var(--font); font-weight: 700; font-size: 14px; padding: 13px 18px; border-radius: 14px; text-decoration: none; background: white; color: var(--black); border: 2px solid var(--black); transition: background .15s; }
+.pc-btn-m:hover { background: var(--gray-light); }
+.pc-btn-m--pro { background: rgba(255,255,255,.15); color: white; border-color: rgba(255,255,255,.4); }
+.pc-btn-m--pro:hover { background: rgba(255,255,255,.25); }
+.pc-btn-f { display: block; text-align: center; font-family: var(--font); font-weight: 800; font-size: 14px; padding: 13px 18px; border-radius: 14px; text-decoration: none; background: var(--pink); color: white; border: 2px solid var(--pink); transition: background .15s; box-shadow: 0 4px 16px rgba(255,62,171,.3); }
+.pc-btn-f:hover { background: #e02898; }
+.pc-btn-f--pro { background: white; color: var(--pink); border-color: white; box-shadow: none; }
+.pc-btn-f--pro:hover { background: var(--pink-bg); }
+.pay-methods { margin-top: 32px; padding: 24px 28px; background: var(--gray-light); border-radius: 20px; }
+.pay-explain { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pay-explain-item { background: white; border-radius: 14px; padding: 16px 18px; }
+.pay-explain-title { font-weight: 800; font-size: 14px; margin-bottom: 6px; color: var(--black); }
+.pay-explain-text { font-size: 13px; line-height: 1.55; color: var(--gray); }
+@media (max-width: 700px) { .pay-explain { grid-template-columns: 1fr; } }
+.pay-methods-label { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gray); margin-bottom: 14px; }
+.pay-methods-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+.pay-tag { background: white; border-radius: 100px; padding: 10px 18px; font-size: 13px; font-weight: 600; box-shadow: 0 2px 8px rgba(13,13,13,.06); }
+.pay-tag.pink { color: var(--pink); }
+
+/* ── FAQ ── */
+#faq {  padding: var(--section-pad); }
+.faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 80px; }
+.faq-list { display: flex; flex-direction: column; max-width: 640px; }
+.faq-item { border-bottom: 1px solid rgba(13,13,13,.1); overflow: hidden; }
+.faq-q { width: 100%; background: none; border: none; text-align: left; font-family: var(--font); font-size: 17px; font-weight: 700; padding: 22px 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; color: var(--black); }
+.faq-icon { width: 30px; height: 30px; border-radius: 50%; background: var(--black); color: white; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 300; transition: transform .3s, background .2s; }
+.faq-item.open .faq-icon { transform: rotate(45deg); background: var(--pink); }
+.faq-a { font-size: 15px; line-height: 1.7; color: var(--gray); max-height: 0; overflow: hidden; transition: max-height .35s ease, padding .35s; }
+.faq-item.open .faq-a { max-height: 500px; padding-bottom: 22px; }
+
+/* ── CTA ── */
+#cta {  background: var(--pink); padding: var(--section-pad); text-align: center; }
+.cta-discount-badge { display:inline-block; background:white; color:var(--pink); font-weight:900; font-size:13px; letter-spacing:.08em; text-transform:uppercase; padding:8px 16px; border-radius:999px; margin-bottom:20px; }
+.cta-code { background:rgba(255,255,255,.18); padding:0 14px; border-radius:14px; }
+#cta h2 { font-size: clamp(40px, 5vw, 72px); font-weight: 800; letter-spacing: -.02em; color: white; margin-bottom: 16px; }
+#cta p { font-size: 20px; color: rgba(255,255,255,.85); margin-bottom: 44px; }
+.btn-white { display: inline-flex; align-items: center; gap: 12px; background: white; color: var(--pink); font-family: var(--font); font-weight: 900; font-size: 18px; padding: 20px 44px; border-radius: 100px; text-decoration: none; transition: transform .15s, box-shadow .2s; box-shadow: 0 4px 32px rgba(0,0,0,.15); }
+.btn-white:hover { transform: scale(1.04) translateY(-2px); box-shadow: 0 12px 48px rgba(0,0,0,.2); }
+.cta-note { margin-top: 24px; font-size: 14px; color: rgba(255,255,255,.65); }
+
+/* ── FOOTER ── */
+footer { background: var(--black); color: #555; padding: 32px 48px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; gap: 20px; flex-wrap: wrap; }
+.footer-logo { height: 26px; filter: brightness(0) invert(1); opacity: .4; }
+footer a { color: #555; text-decoration: none; transition: color .2s; }
+footer a:hover { color: var(--pink); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  :root { --section-pad: 72px 32px; }
+  .hero { padding: 0 32px; }
+  .teacher-grid { grid-template-columns: 300px 1fr; gap: 48px; }
+  .results-grid { grid-template-columns: 1fr; }
+  .res-left { border-right: none; border-bottom: 1px solid rgba(255,255,255,.1); }
+}
+@media (max-width: 900px) {
+  :root { --section-pad: 60px 24px; }
+  nav { padding: 14px 24px; }
+  .nav-links { display: none; }
+  .hero { padding: 0 24px; min-height: unset; }
+  .hero-inner { grid-template-columns: 1fr; gap: 40px; padding: 80px 0 60px; }
+  .teacher-grid { grid-template-columns: 1fr; }
+  .teacher-photo { aspect-ratio: 1/1; }
+  .program-grid { grid-template-columns: 1fr 1fr; }
+  .prog-card:nth-child(3n) { border-right: 2px solid var(--black); }
+  .prog-card:nth-child(2n) { border-right: none; }
+  .prog-card:nth-last-child(-n+3) { border-bottom: 2px solid var(--black); }
+  .prog-card:nth-last-child(-n+2) { border-bottom: none; }
+  .olympiads-grid, .includes-grid, .admissions-grid { grid-template-columns: 1fr; }
+  .howlearn-steps { grid-template-columns: 1fr 1fr; }
+  .howlearn-step:nth-child(5) { border-right: none; }
+  .howlearn-sample, .masha-block { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr !important; }
+  .community-grid { grid-template-columns: 1fr 1fr; }
+  .comm-stack { display: contents; }
+  .comm-tall img, .comm-stack .comm-card img { aspect-ratio: 1/1; }
+  footer { flex-direction: column; text-align: center; }
+  .faq-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  nav { padding: 12px 20px; }
+  .hero { padding: 0 20px; }
+  .hero-inner { padding: 60px 0 48px; }
+  .hero h1 { font-size: 34px; }
+  .hero-sub { font-size: 16px; }
+  .btn-ghost { display: none; }
+  .hero-card { display: none; }
+  .program-grid { grid-template-columns: 1fr; }
+  .prog-card { border-right: none !important; border-bottom: 2px solid var(--black) !important; }
+  .prog-card:last-child { border-bottom: none !important; }
+  .howlearn-steps { grid-template-columns: 1fr; }
+  .howlearn-step { border-right: none !important; border-bottom: 2px solid var(--black); }
+  .howlearn-step:last-child { border-bottom: none; }
+  .community-grid { grid-template-columns: 1fr; }
+  .carousel-track { padding: 8px 20px 20px; }
+  .reviews-header, .reviews-footer { padding: 0 20px; }
+  .masha-stats { grid-template-columns: 1fr 1fr; }
+  .cd-unit { min-width: 52px; }
+  .cd-num { font-size: 22px; }
+  .ptoggle-wrap { display: flex; width: 100%; flex-direction: column; border-radius: 18px; padding: 6px; gap: 6px; }
+  .ptoggle { width: 100%; justify-content: center; padding: 14px 16px; font-size: 14px; flex-wrap: wrap; }
+  .ptoggle-saving { font-size: 10px; padding: 2px 8px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <img src="logo.png" alt="Кружок Искусство" class="nav-logo" style="filter: brightness(0) invert(1);">
+  <div class="nav-links">
+    <a href="#program" class="nav-link">Программа</a>
+    <a href="#teacher" class="nav-link">Преподаватель</a>
+    <a href="#pricing" class="nav-link">Тарифы</a>
+    <a href="#reviews" class="nav-link">Отзывы</a>
+  </div>
+  <a href="#pricing" class="nav-cta">Записаться →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1 class="reveal reveal-delay-1">Основной курс к&nbsp;олимпиадам по&nbsp;<em>искусству</em></h1>
+      <p class="hero-sub reveal reveal-delay-2">Системная подготовка к ВсОШ, МОШ и Высшей пробе за цену одного репетитора. С нуля — до диплома и поступления вуз без ЕГЭ</p>
+      <div class="hero-actions reveal reveal-delay-3">
+        <a href="#pricing" class="btn-pink">
+          Записаться →
+        </a>
+        <a href="#program" class="btn-ghost">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Программа курса
+        </a>
+      </div>
+      <div class="hero-promo reveal reveal-delay-3">
+        Скидка 10% по промокоду <span class="hero-promo-code">СТАРТ</span> до 10 мая
+      </div>
+      <div class="countdown-wrap reveal reveal-delay-4">
+        <div class="countdown-label">Запись открыта до 10 июня · Отсчёт до старта</div>
+        <div class="countdown-timer" id="countdown-timer">
+          <div class="cd-unit"><span class="cd-num" id="cd-days">00</span><span class="cd-sub">ДНЕЙ</span></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><span class="cd-num" id="cd-hours">00</span><span class="cd-sub">ЧАСОВ</span></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><span class="cd-num" id="cd-mins">00</span><span class="cd-sub">МИНУТ</span></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><span class="cd-num" id="cd-secs">00</span><span class="cd-sub">СЕКУНД</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-card reveal reveal-delay-2">
+      <div class="hero-card-label">Программа — 6 месяцев</div>
+      <div class="months-list">
+        <div class="month-item"><div class="month-dot">ИЮН</div><div><div class="month-name">Фундамент</div><div class="month-desc">Стили, жанры, Древний мир, Египет, Греция</div></div></div>
+        <div class="month-item"><div class="month-dot">ИЮЛ</div><div><div class="month-name">Античность и Средние века</div><div class="month-desc">Рим, Византия, романская и готическая архитектура</div></div></div>
+        <div class="month-item"><div class="month-dot">АВГ</div><div><div class="month-name">Ренессанс и Барокко</div><div class="month-desc">Возрождение, Барокко, Классицизм, Рококо</div></div></div>
+        <div class="month-item"><div class="month-dot">СЕН</div><div><div class="month-name">XIX век</div><div class="month-desc">Романтизм, реализм, импрессионизм</div></div></div>
+        <div class="month-item"><div class="month-dot">ОКТ</div><div><div class="month-name">XX век</div><div class="month-desc">Авангард, модернизм, современное искусство</div></div></div>
+        <div class="month-item"><div class="month-dot">НОЯ</div><div><div class="month-name">Финальная практика</div><div class="month-desc">Все форматы ВсОШ, МОШ, Высшей пробы</div></div></div>
+      </div>
+      <a href="https://t.me/stankevich_isk/3558" target="_blank" class="hero-card-link">
+        Полное расписание →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS TICKER -->
+<div class="stats-bar">
+  <div class="stats-ticker">
+    <div class="stats-ticker-item"><strong>6</strong> месяцев подготовки <span class="stats-ticker-sep">·</span></div>
+    <div class="stats-ticker-item"><strong>50+</strong> дипломантов ЗЭ ВсОШ <span class="stats-ticker-sep">·</span></div>
+    <div class="stats-ticker-item"><strong>13</strong> призёров ЗЭ 2024–25 <span class="stats-ticker-sep">·</span></div>
+    <div class="stats-ticker-item"><strong>3</strong> олимпиады: ВсОШ · МОШ · Высшая проба <span class="stats-ticker-sep">·</span></div>
+    <div class="stats-ticker-item"><strong>БВИ</strong> в ВШЭ и Академию художеств <span class="stats-ticker-sep">·</span></div>
+    <!-- duplicate for seamless loop -->
+    <div class="stats-ticker-item"><strong>6</strong> месяцев подготовки <span class="stats-ticker-sep">·</span></div>
+    <div class="stats-ticker-item"><strong>50+</strong> дипломантов ЗЭ ВсОШ <span class="stats-ticker-sep">·</span></div>
+    <div class="stats-ticker-item"><strong>13</strong> призёров ЗЭ 2024–25 <span class="stats-ticker-sep">·</span></div>
+    <div class="stats-ticker-item"><strong>3</strong> олимпиады: ВсОШ · МОШ · Высшая проба <span class="stats-ticker-sep">·</span></div>
+    <div class="stats-ticker-item"><strong>БВИ</strong> в ВШЭ и Академию художеств <span class="stats-ticker-sep">·</span></div>
+  </div>
+</div>
+
+<!-- WHY -->
+<section id="why" class="section">
+  <div class="section-inner">
+    <div class="eyebrow reveal">Почему именно курс</div>
+    <h2 class="section-title reveal reveal-delay-1">Готовиться к олимпиаде
+самому сложно </h2>
+    <p class="section-sub reveal reveal-delay-2">МХК огромная область: эпохи, десятки стилей, сотни произведений. Без системы и проверки работ шанс на победу в олимпиаде на так высок. Курс помогает именно в этом</p>
+    <div class="why-grid">
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-num">01</div>
+        <div class="why-title">Системные знания</div>
+        <div class="why-text">Структурированная программа на 6 месяцев — от Древнего мира до XX века. Никаких пробелов и хаотичного чтения учебников.</div>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-num">02</div>
+        <div class="why-title">Проверка олимпиадных работ</div>
+        <div class="why-text">Софья и команда читают каждую вашу работу и дают развёрнутый разбор: что засчитают на олимпиаде, а что нет. Это даёт +30 баллов на ЗЭ.</div>
+      </div>
+      <div class="why-card reveal reveal-delay-4">
+        <div class="why-num">03</div>
+        <div class="why-title">Дешевле репетитора</div>
+        <div class="why-text">Репетитор по МХК — 3 000 ₽ за час. На курсе вы получаете 50+ занятий, проверку работ и сообщество — за стоимость 6 индивидуальных уроков.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" class="section">
+  <div class="section-inner">
+    <div class="eyebrow reveal">Результаты сезона 2024–25</div>
+    <h2 class="section-title reveal reveal-delay-1">Наши ученики поступают<br>в лучшие вузы</h2>
+    <p class="section-sub reveal reveal-delay-2">Дипломы олимпиад открывают двери в ВШЭ, МГУ, художественные и архитектурные вузы — без ЕГЭ</p>
+    <div class="results-grid reveal reveal-delay-2">
+      <div class="res-left">
+        <div class="res-num-row"><div class="res-big-num">13</div><div class="res-label"><strong>призёров и победителей</strong> заключительного этапа ВсОШ по МХК</div></div>
+        <div class="res-num-row"><div class="res-big-num">150</div><div class="res-label"><strong>дипломантов</strong> регионального этапа ВсОШ</div></div>
+        <div class="res-num-row"><div class="res-big-num">84</div><div class="res-label"><strong>дипломанта</strong> перечневых олимпиад</div></div>
+      </div>
+      <div class="res-right">
+        <div class="res-title">Топовые вузы страны по дипломам олимпиад:</div>
+        <div class="res-uni"><div class="res-uni-dot"></div><div class="res-uni-text"><strong style="color:#fff;">ВШЭ</strong> — направление «История искусств»</div></div>
+        <div class="res-uni"><div class="res-uni-dot"></div><div class="res-uni-text"><strong style="color:#fff;">МГУ</strong> — факультет искусств</div></div>
+        <div class="res-uni"><div class="res-uni-dot"></div><div class="res-uni-text"><strong style="color:#fff;">Академия художеств</strong> им. Репина, Санкт-Петербург</div></div>
+        <div class="res-uni"><div class="res-uni-dot"></div><div class="res-uni-text"><strong style="color:#fff;">Художественные и архитектурные вузы</strong> — дизайн, архитектура</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<script>
+function playSofiaInline(){
+  var btn = document.getElementById('sofiaCircleBtn');
+  var f = document.getElementById('sofiaCircleIframe');
+  if (!btn || !f) return;
+  if (btn.classList.contains('playing')) return;
+  btn.classList.add('playing');
+  f.src = 'https://kinescope.io/embed/41rUm4R4HV95sVBVXpKiQb?autoplay=1';
+  // fallback auto-close after video duration (~24s) + small buffer
+  if (window.__sofiaCloseTimer) clearTimeout(window.__sofiaCloseTimer);
+  window.__sofiaCloseTimer = setTimeout(closeSofiaInline, 25000);
+}
+function closeSofiaInline(){
+  var btn = document.getElementById('sofiaCircleBtn');
+  var f = document.getElementById('sofiaCircleIframe');
+  if (!btn || !f) return;
+  btn.classList.remove('playing');
+  f.src = 'about:blank';
+  if (window.__sofiaCloseTimer) { clearTimeout(window.__sofiaCloseTimer); window.__sofiaCloseTimer = null; }
+}
+// listen for kinescope player end event (multiple shapes)
+window.addEventListener('message', function(e){
+  try {
+    var data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+    if (!data) return;
+    var t = data.type || data.event || data.name || (data.data && data.data.event);
+    if (t && /end|ended|complete|finish/i.test(String(t))) {
+      closeSofiaInline();
+    }
+  } catch(_){}
+});
+</script>
+
+<!-- TEACHER -->
+<section id="teacher">
+  <div class="section-inner" style="max-width:1248px;margin:0 auto;padding:var(--section-pad);">
+    <div class="eyebrow reveal">Автор курса</div>
+    <div class="teacher-grid">
+      <div class="teacher-photo-wrap reveal">
+        <img src="sofia.jpg" alt="Софья Банщикова" class="teacher-photo">
+        <span class="teacher-badge">Авторский курс</span>
+        <div class="sofia-circle-btn" id="sofiaCircleBtn" onclick="playSofiaInline()" role="button" tabindex="0" aria-label="Видеосообщение от Софьи">
+          <img src="sofia_poster.png" alt="" class="sofia-circle-poster" id="sofiaCirclePoster">
+          <span class="sofia-circle-rec" aria-hidden="true"><i></i>VIDEO</span>
+          <iframe id="sofiaCircleIframe" src="about:blank" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock;" frameborder="0" allowfullscreen class="sofia-circle-iframe"></iframe>
+          <span class="sofia-circle-play" id="sofiaCirclePlay">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+          <span class="sofia-circle-label">Привет от Сони</span>
+          <button type="button" class="sofia-circle-close" id="sofiaCircleClose" onclick="event.stopPropagation();closeSofiaInline()" aria-label="Закрыть">✕</button>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <div class="teacher-name">Софья Банщикова</div>
+        <div class="teacher-role">Руководитель направления «МХК» Кружка</div>
+        <div class="creds">
+          <div class="cred"><div class="cred-icon">🏆</div><div class="cred-text">Призёр заключительного этапа ВсОШ по МХК 2022 и 2023 года</div></div>
+          <div class="cred"><div class="cred-icon">🎓</div><div class="cred-text">Поступила по олимпиаде в НИУ ВШЭ, ОП «История искусств»</div></div>
+          <div class="cred"><div class="cred-icon">📚</div><div class="cred-text">Выпускница Гимназии им. Примакова</div></div>
+          <div class="cred"><div class="cred-icon">✨</div><div class="cred-text">Третий год преподаёт, провела 5 основных курсов, выпустила более 50 дипломантов ЗЭ ВсОШ</div></div>
+        </div>
+        <div class="teacher-quote">«Я сама прошла этот путь — от нуля до призёра заключительного этапа. Поэтому знаю, какие темы важны, где теряются баллы и что работает на олимпиадах. Курс построен именно так, как я хотела бы учиться сама.»</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAM -->
+<div id="program">
+<section class="section" style="">
+  <div class="section-inner">
+    <div class="eyebrow reveal">Программа</div>
+    <h2 class="section-title reveal reveal-delay-1">6 месяцев — от основ<br>до олимпиады</h2>
+    <p class="section-sub reveal reveal-delay-2">Июнь–ноябрь: последовательно, без пробелов, с фокусом на то, что реально спрашивают жюри</p>
+    <a href="https://t.me/stankevich_isk/3558" target="_blank" class="program-schedule-link reveal reveal-delay-2">Полное расписание курса →</a>
+    <div class="program-grid reveal reveal-delay-2">
+      <div class="prog-card"><div class="prog-month">Июнь</div><div class="prog-title">Фундамент</div><ul class="prog-topics"><li>Стили и жанры в искусстве</li><li>Логика анализа произведений</li><li>Древние культуры</li><li>Египет, Греция</li><li>Базовые типы заданий ВсОШ</li></ul></div>
+      <div class="prog-card"><div class="prog-month">Июль</div><div class="prog-title">Античность и Средние века</div><ul class="prog-topics"><li>Древний Рим</li><li>Раннее христианское искусство</li><li>Византия</li><li>Романский стиль и готика</li><li>Архитектурные детали на заданиях</li></ul></div>
+      <div class="prog-card"><div class="prog-month">Август</div><div class="prog-title">Ренессанс и Барокко</div><ul class="prog-topics"><li>Проторенессанс и Возрождение</li><li>Итальянское и Северное Возрождение</li><li>Барокко, Классицизм, Рококо</li><li>Сравнение стилей — частый формат</li><li>Практика на реальных заданиях</li></ul></div>
+      <div class="prog-card"><div class="prog-month">Сентябрь</div><div class="prog-title">XIX век</div><ul class="prog-topics"><li>Романтизм, реализм</li><li>Импрессионизм, постимпрессионизм</li><li>Символизм, модерн</li><li>Новые форматы заданий</li><li>Структурирование сложных ответов</li></ul></div>
+      <div class="prog-card"><div class="prog-month">Октябрь</div><div class="prog-title">XX век</div><ul class="prog-topics"><li>Авангард: кубизм, фовизм, экспрессионизм</li><li>Абстракционизм, сюрреализм</li><li>Советское и российское искусство</li><li>Кино и архитектура XX века</li><li>Современное искусство</li></ul></div>
+      <div class="prog-card"><div class="prog-month">Ноябрь</div><div class="prog-title">Финальная практика</div><ul class="prog-topics"><li>Разбор всех форматов ВсОШ</li><li>Эссе и сравнительный анализ</li><li>Специфика МОШ и Высшей пробы</li><li>Тренировки на полных вариантах</li><li>Разбор ошибок перед олимпиадой</li></ul></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- OLYMPIADS -->
+<div id="olympiads">
+<section class="section" style="padding-top:0;">
+  <div class="section-inner">
+    <div class="eyebrow reveal">Олимпиады</div>
+    <h2 class="section-title reveal reveal-delay-1">Для каких олимпиад подойдет курс?</h2>
+    <p class="section-sub reveal reveal-delay-2">Дипломы этих олимпиад дают БВИ или 100 баллов ЕГЭ в лучших вузах страны</p>
+    <div class="olympiads-grid reveal reveal-delay-2">
+      <div class="olympiad-card with-logo"><div class="olympiad-num">Главная олимпиада</div><div class="olympiad-name">ВсОШ</div><div class="olympiad-full">Всероссийская олимпиада школьников по МХК/Искусству</div><div class="olympiad-desc">Самая престижная олимпиада. Диплом даёт право поступления без вступительных испытаний (БВИ) в любой российский вуз на профильные направления.</div><div class="olympiad-bonus">БВИ в ВШЭ, МГУ и другие топ-вузы</div></div>
+      <div class="olympiad-card with-mosh"><div class="olympiad-num">Перечневая</div><div class="olympiad-name">МОШ</div><div class="olympiad-full">Московская олимпиада школьников по мировой художественной культуре</div><div class="olympiad-desc">Перечневая олимпиада 1-го уровня. Диплом засчитывается как 100 баллов ЕГЭ или даёт БВИ в ведущих вузах — независимо от региона.</div><div class="olympiad-bonus" style="margin-bottom:12px;">100 баллов ЕГЭ или БВИ в топ-вузы</div><a href="https://t.me/stankevich_isk/3535" target="_blank" style="display:inline-flex;align-items:center;gap:6px;background:var(--pink);color:white;font-family:var(--font);font-weight:700;font-size:13px;padding:10px 18px;border-radius:100px;text-decoration:none;">Куда можно поступить →</a></div>
+      <div class="olympiad-card"><div class="olympiad-num">ВП</div><div class="olympiad-name">Высшая проба</div><div class="olympiad-full">Олимпиада НИУ ВШЭ по мировой художественной культуре</div><div class="olympiad-desc">Перечневая олимпиада от ВШЭ. Диплом победителя даёт БВИ в Высшую школу экономики, призёра — дополнительные баллы.</div><div class="olympiad-bonus">БВИ или доп. баллы в ВШЭ</div></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- INCLUDES -->
+<div id="includes">
+<section class="section" style="padding-top:0;padding-bottom:var(--section-pad);">
+  <div class="section-inner" style="padding-top:calc(var(--section-pad));">
+    <div class="eyebrow reveal">Формат</div>
+    <h2 class="section-title reveal reveal-delay-1">Что входит в курс</h2>
+    <p class="section-sub reveal reveal-delay-2">Теория + живая практика + обратная связь — всё необходимое для результата</p>
+    <div class="includes-grid reveal reveal-delay-2">
+      <div class="inc-card"><div class="inc-icon">🎬</div><div><div class="inc-num">7–10</div><div class="inc-title">Лекций в месяц</div><div class="inc-desc">Только нужная теория без воды. Записи доступны навсегда — можно пересматривать перед олимпиадой.</div></div></div>
+      <div class="inc-card"><div class="inc-icon">💬</div><div><div class="inc-num">6–10</div><div class="inc-title">Семинаров в месяц</div><div class="inc-desc">Онлайн-практика с разбором заданий. Подкурсы по МОШ и Высшей пробе — в тарифе ПРО и Премиум.</div></div></div>
+      <div class="inc-card"><div class="inc-icon">📝</div><div><div class="inc-num">10</div><div class="inc-title">Домашних заданий в месяц</div><div class="inc-desc">Отрабатываем отдельные задания и целые варианты олимпиад. Проверка куратором — в тарифах ПРО и Премиум.</div></div></div>
+      <div class="inc-card"><div class="inc-icon">📖</div><div><div class="inc-num">100%</div><div class="inc-title">Презентации к каждой теме</div><div class="inc-desc">Структурированные материалы к каждой лекции — удобно конспектировать и повторять перед олимпиадой.</div></div></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- HOW WE LEARN -->
+<section id="howwelearn" class="section" style="">
+  <div class="section-inner">
+    <div class="eyebrow reveal">Как мы учимся</div>
+    <h2 class="section-title reveal reveal-delay-1">Симбиоз теории и практики</h2>
+    <p class="section-sub reveal reveal-delay-2">Каждый месяц — замкнутый цикл: узнал → закрепил → применил → проверил</p>
+    <div class="howlearn-steps reveal reveal-delay-2">
+      <div class="howlearn-step"><div class="step-num">01</div><div class="step-title">Лекция в записи</div><div class="step-desc">Смотри в любое удобное время. Пересматривай перед олимпиадой.</div></div>
+      <div class="howlearn-step"><div class="step-num">02</div><div class="step-title">Тест для закрепления</div><div class="step-desc">После каждой темы — квиз, чтобы материал лёг в голову.</div></div>
+      <div class="howlearn-step"><div class="step-num">03</div><div class="step-title">Онлайн-практика с Соней</div><div class="step-desc">Живые семинары: анализируем произведения, решаем задания, задаём вопросы.</div></div>
+      <div class="howlearn-step"><div class="step-num">04</div><div class="step-title">Домашка с проверкой</div><div class="step-desc">Куратор проверяет и даёт развёрнутый фидбэк — в тарифах ПРО и Премиум.</div></div>
+      <div class="howlearn-step"><div class="step-num">05</div><div class="step-title">Ежемесячный пробник</div><div class="step-desc">Полный вариант олимпиады — оцениваем уровень и видим прогресс.</div></div>
+    </div>
+    <div class="howlearn-sample reveal">
+      <div>
+        <div class="eyebrow">Пример занятия</div>
+        <h3 style="font-size:clamp(28px,3vw,40px);font-weight:800;line-height:1.15;margin-bottom:16px;letter-spacing:-.02em;">Посмотри как<br>проходят занятия</h3>
+        <p style="font-size:16px;color:var(--gray);line-height:1.7;margin-bottom:28px;">Структурированная подача, визуальные примеры, чёткие тезисы. Только то, что реально нужно на олимпиаде.</p>
+        <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start;">
+          <a href="https://malevich.zenclass.ru/public/media/aa96c0da-ac5c-450e-a629-cd1411227340" target="_blank" class="btn-pink" style="font-size:15px;padding:15px 28px;">Смотреть пример занятия →</a>
+          <a href="https://zenclass-files-hot-01.storage.yandexcloud.net/c581ae66-e321-4adc-b142-16c99cbfefb1.pdf" target="_blank" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font);font-weight:700;font-size:15px;color:var(--black);text-decoration:none;padding:13px 24px;border-radius:100px;border:2px solid var(--black);background:white;transition:background .2s;" onmouseover="this.style.background='var(--gray-light)'" onmouseout="this.style.background='white'">📄 Пример конспекта (PDF)</a>
+        </div>
+      </div>
+      <div class="sample-video">
+        <iframe src="https://kinescope.io/embed/kdCk8UToT45rgZYwZYw8WY" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock;" frameborder="0" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section id="community" class="section" style="">
+  <div class="section-inner">
+    <div class="eyebrow reveal">Сообщество</div>
+    <h2 class="section-title reveal reveal-delay-1">Кружок — это не только онлайн-школа</h2>
+    <p class="section-sub reveal reveal-delay-2">Это сообщество людей, которые любят искусство. Мы встречаемся вживую, дарим подарки на Тайного Санту, ездим вместе на закл и находим настоящих друзей.</p>
+    <div class="community-grid reveal reveal-delay-2">
+      <div class="comm-card comm-tall"><img src="community3.jpg" alt="Встреча"><div class="comm-cap">Встречи в кафе</div></div>
+      <div class="comm-stack">
+        <div class="comm-card"><img src="community1.jpg" alt="На закле"><div class="comm-cap">На заключительном вместе</div></div>
+        <div class="comm-card"><img src="community2.jpg" alt="Команда"><div class="comm-cap">Своя команда</div></div>
+      </div>
+      <div class="comm-card comm-tall"><img src="community4.jpg" alt="Музей"><div class="comm-cap">Музейные походы</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMISSIONS -->
+<section id="admissions" class="section" style="">
+  <div class="section-inner">
+    <div class="eyebrow reveal" style="color:var(--pink-light);">Поступление</div>
+    <h2 class="section-title reveal reveal-delay-1">Наши ученики — уже студенты ⭐</h2>
+    <p class="section-sub reveal reveal-delay-2">Дипломы олимпиад открыли им двери в лучшие вузы страны</p>
+    <div class="admissions-grid reveal reveal-delay-2">
+      <div class="admission-card">
+        <img src="masha_museum.jpg" alt="Маша" style="object-position:center 15%;">
+        <div class="admission-body"><div class="admission-badge">ПОСТУПИЛА</div><div class="admission-name">Машка и Оля</div><div class="admission-uni">Академия художеств имени Ильи Репина, Санкт-Петербург — искусствоведение</div><div class="admission-tag">Основной курс + интенсив к ЗЭ ВсОШ</div></div>
+      </div>
+      <div class="admission-card">
+        <img src="alexia.jpg" alt="Алексия" style="object-position:top;">
+        <div class="admission-body"><div class="admission-badge">ПОСТУПИЛА</div><div class="admission-name">Алексия</div><div class="admission-uni">НИУ ВШЭ, Москва — зачислена по итогам олимпиады ВсОШ по МХК</div><div class="admission-tag">Курс к заключительному этапу ВсОШ</div></div>
+      </div>
+      <div class="admission-card">
+        <img src="diploma.jpg" alt="Диплом">
+        <div class="admission-body"><div class="admission-badge">ПОСТУПИЛА</div><div class="admission-name">Аня</div><div class="admission-uni">РГУ имени Косыгина — Институт дизайна, победитель олимпиады</div><div class="admission-tag">Интенсив к региону</div></div>
+      </div>
+    </div>
+    <div class="admissions-cta reveal reveal-delay-3">
+      <div class="admissions-cta-text">Хочешь оказаться на их месте? Старт курса — <strong>1 июня</strong></div>
+      <a href="#pricing" class="btn-pink" style="font-size:15px;padding:15px 28px;">Записаться →</a>
+    </div>
+  </div>
+</section>
+
+<!-- SUCCESS STORY -->
+<div id="success">
+<section class="section" style="background:white;">
+  <div class="section-inner">
+    <div class="eyebrow reveal">Истории успеха</div>
+    <h2 class="section-title reveal reveal-delay-1">Наши ученики побеждают</h2>
+    <p class="section-sub reveal reveal-delay-2">Реальные истории — от первого занятия до диплома и поступления мечты</p>
+
+    <div class="story-cards reveal reveal-delay-2">
+      <div class="story-card dark">
+        <div><div class="story-badge">ПОБЕДИТЕЛЬ РЕГИОНА</div><div class="story-name">Камила — победитель регионального этапа ВсОШ</div><div class="story-desc">Набрала максимальный балл на региональном этапе по МХК.</div></div>
+        <a href="https://t.me/stankevich_isk/3411" target="_blank" class="story-link">Читать историю →</a>
+      </div>
+      <div class="story-card dark">
+        <div><div class="story-badge">ПОБЕДИТЕЛЬ РЕГИОНА</div><div class="story-name">Оля — победитель регионального этапа ВсОШ</div><div class="story-desc">Победительница Всероссийской олимпиады по МХК из Кружка.</div></div>
+        <a href="https://t.me/stankevich_isk/3417" target="_blank" class="story-link">Читать историю →</a>
+      </div>
+      <div class="story-card light">
+        <div><div class="story-badge">ПОБЕДИТЕЛЬ РЕГИОНА · ПРИЗЁР ВЫСШЕЙ ПРОБЫ</div><div class="story-name">Александр — победитель региона и призёр Высшей пробы</div><div class="story-desc">Правильная стратегия и работа над ошибками привели к победе.</div></div>
+        <a href="https://t.me/stankevich_isk/3391" target="_blank" class="story-link">Читать историю →</a>
+      </div>
+    </div>
+
+    <h3 style="font-size:clamp(28px,3vw,44px);font-weight:800;letter-spacing:-.02em;margin-bottom:8px;" class="reveal">Маша: от 177 до призёра ЗЭ ВсОШ</h3>
+    <p style="font-size:16px;color:var(--gray);margin-bottom:40px;" class="reveal reveal-delay-1">Два курса в Кружке, выгорание, 11 часов с ботом в день рождения — и поступление мечты</p>
+    <div class="masha-block reveal reveal-delay-1">
+      <div>
+        <div class="masha-quote">«Мне нравится. Помню, как в свой день рождения я ботала зарубежную музыку. Я не жалуюсь!»</div>
+        <div class="masha-quote">«Диплом есть, гештальт закрыт.»</div>
+        <div class="masha-stats">
+          <div class="masha-stat"><div class="masha-stat-num">192</div><div class="masha-stat-label">балла на регионе ВсОШ</div></div>
+          <div class="masha-stat"><div class="masha-stat-num">305</div><div class="masha-stat-label">баллов из 350 на ЗЭ</div></div>
+          <div class="masha-stat"><div class="masha-stat-num">2</div><div class="masha-stat-label">года в Кружке</div></div>
+          <div class="masha-stat"><div class="masha-stat-num">БВИ</div><div class="masha-stat-label">в Академию художеств</div></div>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-dot">1</div><div class="tl-content"><div class="tl-label">2023 — Начало</div><div class="tl-text">Маша пришла в Кружок. Первый основной курс и интенсивы к региону.</div></div></div>
+        <div class="tl-item"><div class="tl-dot">2</div><div class="tl-content"><div class="tl-label">2024 — Первый регион</div><div class="tl-text">177 баллов — победитель по всем меркам, но проходной 178. Выгорание. И снова — искусство.</div></div></div>
+        <div class="tl-item"><div class="tl-dot">3</div><div class="tl-content"><div class="tl-label">2024/25 — Второй курс</div><div class="tl-text">11 часов в день с ботом. Заново перечитала всю теорию. Конспектировала от руки.</div></div></div>
+        <div class="tl-item"><div class="tl-dot">4</div><div class="tl-content"><div class="tl-label">2025 — Результат</div><div class="tl-result">192/200 на регионе → Призёр ЗЭ ВсОШ → БВИ</div></div></div>
+        <a href="https://t.me/stankevich_isk/3241" target="_blank" class="masha-read-link">Читать историю Маши полностью →</a>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-header">
+    <div class="eyebrow reveal">Отзывы</div>
+    <h2 class="section-title reveal reveal-delay-1">Что говорят ученики</h2>
+  </div>
+  <div class="carousel-outer" id="carousel-outer">
+    <div class="carousel-track" id="carousel-track">
+      <div class="rcard"><div class="rcard-stars">★★★★★</div><div class="rcard-text">«Стала победителем региона, несмотря на отвратительные задания. Прогресс от невозможности разглядеть диагональ на картине до эссе на 27 баллов.»</div><div class="rcard-author"><div class="rcard-avatar">П</div><div><div class="rcard-name">Полина</div><div class="rcard-meta">Победитель регионального этапа ВсОШ</div></div></div></div>
+      <div class="rcard"><div class="rcard-stars">★★★★★</div><div class="rcard-text">«Соня Банщикова — прекрасный человек, влюблённый в своё дело. Блок по написанию сочинений помог наконец выстроить грамотную аргументацию.»</div><div class="rcard-author"><div class="rcard-avatar">А</div><div><div class="rcard-name">Анастасия</div><div class="rcard-meta">Участница интенсива к РЭ ВсОШ</div></div></div></div>
+      <div class="rcard"><div class="rcard-stars">★★★★★</div><div class="rcard-text">«Благодаря Соне поняла, что искусство — это то, чем я искренне горю. Обратная связь по эссе помогла исправить много ошибок и написать сильный текст на регионе!»</div><div class="rcard-author"><div class="rcard-avatar">К</div><div><div class="rcard-name">Камилла</div><div class="rcard-meta">Участница основного курса</div></div></div></div>
+      <div class="rcard"><div class="rcard-stars">★★★★★</div><div class="rcard-text">«Очень много практики — это то, чего мне критически не хватало. На ВсОШ чувствовала себя уверенно. Разбор работ сокурсников — я допускала такие же ошибки!»</div><div class="rcard-author"><div class="rcard-avatar">А</div><div><div class="rcard-name">Арина</div><div class="rcard-meta">Участница интенсива к РЭ ВсОШ</div></div></div></div>
+      <div class="rcard"><div class="rcard-stars">★★★★★</div><div class="rcard-text">«Кружок — определённо лучшая онлайн-школа по искусству. На занятиях хочется отвечать и погружаться в темы — такая всеобъемлющая любовь к предмету.»</div><div class="rcard-author"><div class="rcard-avatar">С</div><div><div class="rcard-name">Schwarz</div><div class="rcard-meta">Участница интенсива к РЭ ВсОШ</div></div></div></div>
+      <div class="rcard"><div class="rcard-stars">★★★★★</div><div class="rcard-text">«Спасибо огромное Соне — замечательный человек, который ещё больше влюбил меня в МХК. Если ошибка — тебя всегда поправят и объяснят, как правильно.»</div><div class="rcard-author"><div class="rcard-avatar">Л</div><div><div class="rcard-name">Лиза</div><div class="rcard-meta">Участница интенсива</div></div></div></div>
+      <div class="rcard"><div class="rcard-stars">★★★★★</div><div class="rcard-text">«Пробники — вещь на вес золота! Обратная связь очень сильно помогает в разборе заданий. Тренировка эссе помогла разобраться в структуре и критериях.»</div><div class="rcard-author"><div class="rcard-avatar">С</div><div><div class="rcard-name">Софа</div><div class="rcard-meta">Тариф ПРО</div></div></div></div>
+      <div class="rcard"><div class="rcard-stars">★★★★★</div><div class="rcard-text">«Готовилась с нуля, за 2 месяца. Благодаря практическим занятиям сформировалась база знаний, научилась анализировать и излагать мысли. На олимпиаде чувствовала себя уверенно.»</div><div class="rcard-author"><div class="rcard-avatar">П</div><div><div class="rcard-name">Полина</div><div class="rcard-meta">Участница интенсива к РЭ ВсОШ</div></div></div></div>
+      <div class="rcard"><div class="rcard-stars">★★★★★</div><div class="rcard-text">«Очень классный интенсив! Стала лучше разбираться в темах, которые знала раньше, и узнала новые. Огромное количество доп материалов — всё разложили по полочкам.»</div><div class="rcard-author"><div class="rcard-avatar">Н</div><div><div class="rcard-name">Настя</div><div class="rcard-meta">Участница интенсива</div></div></div></div>
+      <div class="rcard"><div class="rcard-stars">★★★★★</div><div class="rcard-text">«Стала победителем региона! Разнообразный материал, интересные лекции и много практики — всё помогло хорошо выступить. Теория сразу отрабатывается на практике.»</div><div class="rcard-author"><div class="rcard-avatar">А</div><div><div class="rcard-name">Алиса</div><div class="rcard-meta">Победитель регионального этапа ВсОШ</div></div></div></div>
+      <div class="rcard"><div class="rcard-stars">★★★★★</div><div class="rcard-text">«Было много практики — помогло наработать базу для эссе. Появилось второе дыхание любви к МХК. Хочу продолжать!»</div><div class="rcard-author"><div class="rcard-avatar">М</div><div><div class="rcard-name">Маша</div><div class="rcard-meta">Участница интенсива к РЭ ВсОШ</div></div></div></div>
+      <div class="rcard"><div class="rcard-stars">★★★★★</div><div class="rcard-text">«Обучение было как разговоры с подружкой в кофейне — сам жаждешь узнать подробности. Нашла вдохновение и второе дыхание к жизни в мире искусства.»</div><div class="rcard-author"><div class="rcard-avatar">Р</div><div><div class="rcard-name">Рина</div><div class="rcard-meta">Участница основного курса</div></div></div></div>
+    </div>
+  </div>
+  <div class="reviews-footer">
+    <a href="https://t.me/kruzhok_feedback/460" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:var(--black);color:white;font-family:var(--font);font-weight:700;font-size:15px;padding:14px 28px;border-radius:100px;text-decoration:none;">Все отзывы в Telegram →</a>
+    <div class="carousel-arrows">
+      <button class="carousel-arr" onclick="scrollCarousel(-1)" aria-label="Назад">←</button>
+      <button class="carousel-arr" onclick="scrollCarousel(1)" aria-label="Вперёд">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="section" style="padding-top:0;">
+  <div class="section-inner">
+    <div class="guarantee-card reveal">
+      <div class="guarantee-icon">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="guarantee-text">
+        <div class="guarantee-title">Гарантия первой недели</div>
+        <div class="guarantee-sub">Если в первые 7 дней поймёте, что курс вам не подходит — вернём 100% оплаты. Без вопросов и условий.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="section" style="">
+  <div class="section-inner">
+    <div class="eyebrow reveal">Тарифы</div>
+    <h2 class="section-title reveal reveal-delay-1">Выбери свой уровень</h2>
+    <p class="section-sub reveal reveal-delay-2">Курс длится 6 месяцев. Можно платить помесячно или оплатить сразу — тогда последний месяц в подарок.</p>
+
+    <div class="ptoggle-wrap reveal">
+      <button class="ptoggle ptoggle--full ptoggle--active" id="pt-full" onclick="setPriceMode('full')">Сразу за курс <span class="ptoggle-saving" id="ptoggle-saving-badge">Последний месяц в подарок</span></button>
+      <button class="ptoggle" id="pt-monthly" onclick="setPriceMode('monthly')">Помесячно</button>
+    </div>
+    <div class="ptoggle-hint" id="ptoggle-hint">🎁 При оплате сразу — 6-й месяц бесплатно. Экономия от <strong style="color:var(--pink);">3 490 ₽</strong></div>
+
+    <div class="pricing-grid reveal reveal-delay-1">
+      <!-- Стандарт -->
+      <div class="price-card standard">
+        <div class="price-badge">Тариф</div>
+        <div class="price-name">Стандарт</div>
+        <hr class="price-divider">
+        <ul class="price-features">
+          <li><span class="feat-check yes">✓</span> Все занятия из расписания</li>
+          <li><span class="feat-check yes">✓</span> ДЗ без проверки куратором</li>
+          <li><span class="feat-check yes">✓</span> Все дополнительные материалы</li>
+          <li><span class="feat-check yes">✓</span> 1 пробник в месяц</li>
+        </ul>
+        <div class="pc-price-block">
+          <div class="pc-monthly" style="display:none;"><div class="pc-main-num">3 490 <span class="pc-unit">₽/мес.</span></div><div class="pc-calc">3 490 × 6 мес. = 20 940 ₽</div></div>
+          <div class="pc-full"><div class="pc-badge-save">Последний месяц в подарок</div><div class="pc-main-num">17 450 <span class="pc-unit">₽</span></div><div class="pc-economy">экономия 3 490 ₽</div></div>
+        </div>
+        <div class="pc-btns">
+          <a href="https://malevich.zenclass.ru/public/p/52755480-0109-4768-bdcf-d7b54245e3da" target="_blank" class="pc-btn-m" style="display:none;">Оплатить помесячно</a>
+          <a href="https://malevich.zenclass.ru/public/p/b082ee84-7537-430d-b520-ee2267e35bbc" target="_blank" class="pc-btn-f">Оплатить сразу — 17 450 ₽</a>
+        </div>
+      </div>
+
+      <!-- ПРО -->
+      <div class="price-card pro" style="position:relative;">
+        <div style="position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:#00C853;color:white;font-family:var(--font);font-weight:800;font-size:12px;padding:6px 16px;border-radius:0 0 12px 12px;white-space:nowrap;z-index:2;">самый популярный</div>
+        <div class="price-badge">⭐ Лучший выбор</div>
+        <div class="price-name">ПРО</div>
+        <hr class="price-divider">
+        <ul class="price-features">
+          <li><span class="feat-check">✓</span> Все занятия из расписания</li>
+          <li><span class="feat-check">✓</span> 1 эссе в месяц</li>
+          <li><span class="feat-check">✓</span> ДЗ с проверкой</li>
+          <li><span class="feat-check">✓</span> Личный куратор</li>
+          <li><span class="feat-check">✓</span> Доступ к квизлетам</li>
+          <li><span class="feat-check">✓</span> Подписка Арзамас</li>
+          <li><span class="feat-check">✓</span> 1 пробник в месяц</li>
+        </ul>
+        <div class="pc-price-block">
+          <div class="pc-monthly" style="display:none;"><div class="pc-main-num">4 790 <span class="pc-unit">₽/мес.</span></div><div class="pc-calc" style="color:rgba(255,255,255,.6);">4 790 × 6 мес. = 28 740 ₽</div></div>
+          <div class="pc-full"><div class="pc-badge-save">Последний месяц в подарок</div><div class="pc-main-num">23 950 <span class="pc-unit">₽</span></div><div class="pc-economy" style="color:rgba(255,255,255,.9);">экономия 4 790 ₽</div></div>
+        </div>
+        <div class="pc-btns">
+          <a href="https://malevich.zenclass.ru/public/p/523b984c-6a34-4ae8-bb47-31d9c1ed85de" target="_blank" class="pc-btn-m pc-btn-m--pro" style="display:none;">Оплатить помесячно</a>
+          <a href="https://malevich.zenclass.ru/public/p/10a4e492-e4d9-4978-b56d-16af299270f6" target="_blank" class="pc-btn-f pc-btn-f--pro">Оплатить сразу — 23 950 ₽</a>
+        </div>
+      </div>
+
+      <!-- Премиум -->
+      <div class="price-card premium">
+        <div class="price-badge">Максимум</div>
+        <div class="price-name">Премиум</div>
+        <hr class="price-divider">
+        <ul class="price-features">
+          <li style="color:rgba(255,255,255,.7);"><span class="feat-check yes">✓</span> Все занятия из расписания</li>
+          <li style="color:rgba(255,255,255,.7);"><span class="feat-check yes">✓</span> 2 эссе в месяц</li>
+          <li style="color:rgba(255,255,255,.7);"><span class="feat-check yes">✓</span> ДЗ с проверкой</li>
+          <li style="color:rgba(255,255,255,.7);"><span class="feat-check yes">✓</span> Личная работа напрямую с Софьей, она — ваш куратор</li>
+          <li style="color:rgba(255,255,255,.7);"><span class="feat-check yes">✓</span> Доп. модули к ВП и МОШ</li>
+          <li style="color:rgba(255,255,255,.7);"><span class="feat-check yes">✓</span> Возврат денег, если не взяли олимпиаду, но посетили все занятия курса и сдали ДЗ</li>
+        </ul>
+        <div class="pc-price-block">
+          <div class="pc-monthly" style="display:none;"><div class="pc-main-num" style="color:var(--pink);">6 790 <span class="pc-unit" style="color:var(--pink);">₽/мес.</span></div><div class="pc-calc" style="color:rgba(255,255,255,.4);">6 790 × 6 мес. = 40 740 ₽</div></div>
+          <div class="pc-full"><div class="pc-badge-save">Последний месяц в подарок</div><div class="pc-main-num" style="color:var(--pink);">33 950 <span class="pc-unit" style="color:var(--pink);">₽</span></div><div class="pc-economy" style="color:var(--pink-light);">экономия 6 790 ₽</div></div>
+        </div>
+        <div class="pc-btns">
+          <a href="https://malevich.zenclass.ru/public/p/5c7501f6-51db-4c59-acbb-58d475284d6f" target="_blank" class="pc-btn-m" style="display:none;background:rgba(255,255,255,.1);color:white;border-color:rgba(255,255,255,.3);">Оплатить помесячно</a>
+          <a href="https://malevich.zenclass.ru/public/p/02157ea9-1d05-4478-8b54-dcd6d5862789" target="_blank" class="pc-btn-f">Оплатить сразу — 33 950 ₽</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pay-methods reveal reveal-delay-3">
+      <div class="pay-methods-label">Доступные способы оплаты</div>
+      <div class="pay-methods-tags">
+        <a href="https://t.me/m/fFeH1N_kOTUy" target="_blank" class="pay-tag" style="text-decoration:none; cursor:pointer;">Материнский капитал →</a>
+        <a href="https://t.me/m/EOeNHgo6NTNi" target="_blank" class="pay-tag" style="text-decoration:none; cursor:pointer;">Долями / рассрочка →</a>
+      </div>
+      <div class="pay-explain">
+        <div class="pay-explain-item">
+          <div class="pay-explain-title">💳 Материнский капитал</div>
+          <div class="pay-explain-text">У «Кружка Малевича» есть образовательная лицензия — поэтому курс можно оплатить средствами материнского капитала. Помогаем с оформлением: подскажем, какие документы нужны, и пришлём договор. Напиши в Telegram — расскажем по шагам.</div>
+        </div>
+        <div class="pay-explain-item">
+          <div class="pay-explain-title">🧾 Долями / рассрочка</div>
+          <div class="pay-explain-text">«Долями» — это сервис, который делит оплату на 4 равные части без процентов и переплат. Платишь 25% сразу, остальное — раз в две недели. Подключается прямо при оформлении заказа, без банка и справок.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section" style="">
+  <div class="section-inner">
+    <div class="eyebrow reveal">FAQ</div>
+    <h2 class="section-title reveal reveal-delay-1">Часто задаваемые<br>вопросы</h2>
+    <div class="faq-list reveal reveal-delay-2">
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Нужны ли начальные знания по искусству или МХК?<span class="faq-icon">+</span></button><div class="faq-a">Нет. Курс рассчитан на тех, кто начинает с нуля. Июнь полностью посвящён фундаменту — стилям, жанрам, логике анализа. Никаких предварительных знаний не нужно.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Как проходят занятия? Это живые уроки или записи?<span class="faq-icon">+</span></button><div class="faq-a">Лекции — в записи, доступны в любое время. Семинары — вживую онлайн, с разбором заданий и обратной связью. Домашние задания проверяются куратором (в тарифе ПРО и Премиум).</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Когда начинается курс и сколько он длится?<span class="faq-icon">+</span></button><div class="faq-a">Курс стартует 1 июня и длится 6 месяцев — по ноябрь включительно. Ноябрь полностью посвящён практике и разбору всех форматов перед олимпиадами.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Можно ли поступить по диплому олимпиады без высоких баллов ЕГЭ?<span class="faq-icon">+</span></button><div class="faq-a">Да. Диплом победителя/призёра ВсОШ даёт БВИ — баллы ЕГЭ по профильным предметам не нужны. Дипломы МОШ и Высшей пробы засчитываются как 100 баллов ЕГЭ или тоже дают БВИ.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Как работает промокод СТАРТ?<span class="faq-icon">+</span></button><div class="faq-a">Промокод СТАРТ даёт скидку 10% на любой тариф. Укажи его при записи </div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Чем тариф «ПРО» лучше «Стандарта»?<span class="faq-icon">+</span></button><div class="faq-a">ПРО включает проверку домашних заданий куратором с развёрнутым фидбэком, личного куратора, доступ к квизлетам и зачётам. Это важно для максимального результата.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Подходит ли курс, если я учусь в 8 классе?
++
+</button><div class="faq-a">Да! Курс идеально подходит для 8–11 классов. Многие ученики проходят курс два года подряд и с каждым разом показывают лучший результат.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-discount-badge">— 10% до 10 мая</div>
+  <h2>Скидка 10% на любую оплату<br>по промокоду <span class="cta-code">СТАРТ</span></h2>
+  <p>Особенно выгодно при оплате сразу за весь курс — экономишь до <strong>4 074 ₽</strong></p>
+  <a href="#pricing" class="btn-white">Выбрать тариф →</a>
+  <p class="cta-note">Промокод СТАРТ — действует до 10 мая · Старт курса 1 июня</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <img src="logo.png" alt="Кружок Искусство" class="footer-logo">
+  <div>© 2025 Кружок Искусство. Онлайн-школа подготовки к олимпиадам по МХК.</div>
+  <div style="display:flex;gap:20px;">
+    <a href="https://t.me/stankevich_isk" target="_blank">Telegram-канал</a>
+    <a href="https://t.me/kruzhok_help" target="_blank">Написать нам</a>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
+
+// Countdown
+(function() {
+  var target = new Date('2026-06-10T23:59:59');
+  function update() {
+    var diff = target - new Date();
+    if (diff <= 0) { document.getElementById('countdown-timer').innerHTML = '<span style="color:var(--pink);font-weight:800;font-size:18px;">Запись закрыта</span>'; return; }
+    var d = Math.floor(diff/86400000), h = Math.floor((diff%86400000)/3600000), m = Math.floor((diff%3600000)/60000), s = Math.floor((diff%60000)/1000);
+    document.getElementById('cd-days').textContent = String(d).padStart(2,'0');
+    document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-mins').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-secs').textContent = String(s).padStart(2,'0');
+  }
+  update(); setInterval(update, 1000);
+})();
+
+// FAQ
+function toggleFaq(btn) {
+  var item = btn.parentElement, open = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(function(el) { el.classList.remove('open'); });
+  if (!open) item.classList.add('open');
+}
+
+// Price toggle
+function setPriceMode(mode) {
+  document.getElementById('pt-monthly').classList.toggle('ptoggle--active', mode === 'monthly');
+  document.getElementById('pt-full').classList.toggle('ptoggle--active', mode === 'full');
+  document.querySelectorAll('.pc-monthly').forEach(function(el) { el.style.display = mode === 'monthly' ? '' : 'none'; });
+  document.querySelectorAll('.pc-full').forEach(function(el) { el.style.display = mode === 'full' ? '' : 'none'; });
+  document.querySelectorAll('.pc-btn-m').forEach(function(el) { el.style.display = mode === 'monthly' ? '' : 'none'; });
+  document.querySelectorAll('.pc-btn-f').forEach(function(el) { el.style.display = mode === 'full' ? '' : 'none'; });
+  var hint = document.getElementById('ptoggle-hint');
+  if (hint) hint.style.display = mode === 'full' ? 'block' : 'none';
+}
+
+// Carousel
+(function() {
+  var track = document.getElementById('carousel-track');
+  if (!track) return;
+  var outer = document.getElementById('carousel-outer');
+  track.querySelectorAll('.rcard').forEach(function(c) { track.appendChild(c.cloneNode(true)); });
+  outer.style.overflowX = 'scroll'; outer.style.scrollbarWidth = 'none'; outer.style.msOverflowStyle = 'none';
+  var s = document.createElement('style'); s.textContent = '#carousel-outer::-webkit-scrollbar{display:none}'; document.head.appendChild(s);
+  var isDrag = false, startX = 0, sl = 0;
+  outer.addEventListener('mousedown', function(e) { isDrag = true; startX = e.pageX; sl = outer.scrollLeft; });
+  outer.addEventListener('mouseup', function() { isDrag = false; });
+  outer.addEventListener('mouseleave', function() { isDrag = false; });
+  outer.addEventListener('mousemove', function(e) { if (!isDrag) return; e.preventDefault(); outer.scrollLeft = sl - (e.pageX - startX); });
+  outer.addEventListener('touchstart', function(e) { startX = e.touches[0].pageX; sl = outer.scrollLeft; }, {passive:true});
+  outer.addEventListener('touchmove', function(e) { outer.scrollLeft = sl - (e.touches[0].pageX - startX); }, {passive:true});
+  var paused = false;
+  outer.addEventListener('mouseenter', function() { paused = true; });
+  outer.addEventListener('mouseleave', function() { paused = false; });
+  outer.addEventListener('touchstart', function() { paused = true; }, {passive:true});
+  outer.addEventListener('touchend', function() { setTimeout(function() { paused = false; }, 1500); }, {passive:true});
+  function loop() {
+    if (!paused) { outer.scrollLeft += 0.6; if (outer.scrollLeft >= track.scrollWidth/2) outer.scrollLeft -= track.scrollWidth/2; }
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+function scrollCarousel(dir) {
+  document.getElementById('carousel-outer').scrollBy({ left: dir * 360, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
